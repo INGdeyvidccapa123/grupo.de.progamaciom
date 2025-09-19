@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.edu.upeu.ventalaptop.control.LaptopController">
+
+    <!-- Título superior -->
+    <top>
+        <Label text="Sistema de Venta de Laptops"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 10;"/>
+    </top>
+
+    <!-- Centro: tabla de laptops -->
+    <center>
+        <TableView fx:id="tablaLaptops" prefHeight="300" prefWidth="600">
+            <columns>
+                <TableColumn fx:id="colMarca" text="Marca" prefWidth="150"/>
+                <TableColumn fx:id="colModelo" text="Modelo" prefWidth="150"/>
+                <TableColumn fx:id="colPrecio" text="Precio" prefWidth="100"/>
+                <TableColumn fx:id="colStock" text="Stock" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Parte inferior: formularios y botones -->
+    <bottom>
+        <VBox spacing="10" padding="10">
+            <!-- Formulario agregar laptops -->
+            <HBox spacing="10">
+                <TextField fx:id="txtMarca" promptText="Marca"/>
+                <TextField fx:id="txtModelo" promptText="Modelo"/>
+                <TextField fx:id="txtPrecio" promptText="Precio"/>
+                <TextField fx:id="txtStock" promptText="Stock"/>
+                <Button text="Agregar Laptop" onAction="#agregarLaptop"/>
+            </HBox>
+
+            <!-- Sección comprar -->
+            <HBox spacing="10">
+                <TextField fx:id="txtCantidad" promptText="Cantidad a comprar"/>
+                <Button fx:id="btnComprar" text="Comprar" onAction="#comprarSeleccionado"/>
+            </HBox>
+
+            <!-- Mensajes -->
+            <Label fx:id="lblMensaje" text="Mensajes del sistema..."/>
+        </VBox>
+    </bottom>
+</BorderPane>
